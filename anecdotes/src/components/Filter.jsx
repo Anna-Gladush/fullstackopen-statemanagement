@@ -11,7 +11,7 @@ const Filter = () => {
 
   return (
     <div style={style}>
-      filter <input onChange={handleChange} data-testid="filter" />
+      filter <input onChange={handleChange} data-testid="filter" name="filter" />
     </div>
   )
 }
