@@ -38,4 +38,10 @@ const update = async (id, anecdote) => {
   return await res.json()
 }
 
-export default { getAll, createNew, update }
+const deleteAnecdote = async (id) => {
+  await fetch(`${baseUrl}/${id}`, {
+    method: 'DELETE'
+  })
+}
+
+export default { getAll, createNew, update, deleteAnecdote }

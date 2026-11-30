@@ -25,6 +25,10 @@ const useAnecdoteStore = create((set, get) => ({
       set(
       state => ({ anecdotes: [...state.anecdotes, newAnecdote ]})
     )},
+    deleteAnecdote: async id => {
+      await anecdoteService.deleteAnecdote(id)
+      set(state => ({ anecdotes: state.anecdotes.filter(a => a.id !== id)}))
+    },
     setFilter: value => set(() => ({ filter: value }))
   },
 }))

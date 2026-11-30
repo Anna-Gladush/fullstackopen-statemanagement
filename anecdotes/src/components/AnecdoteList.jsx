@@ -2,13 +2,19 @@ import { useAnecdotes, useAnecdotesActions, useNotificationActions } from "../st
 
 const AnecdoteList = () => {
   const anecdotes = useAnecdotes()
-  const { vote } = useAnecdotesActions()
+  const { vote, deleteAnecdote } = useAnecdotesActions()
   const { setNotification } = useNotificationActions()
 
   const handleVoting = (id) => {
     vote(id)
     const obj = anecdotes.find(a => a.id === id)
     setNotification(`You voted ${obj.content}`)
+  }
+
+  const handleDelete = (id) => {
+    const obj = anecdotes.find(a => a.id === id)
+    deleteAnecdote(id)
+    setNotification(`You deleted ${obj.content}`)
   }
   return (
     <>
@@ -18,6 +24,7 @@ const AnecdoteList = () => {
           <div>
             has {anecdote.votes}
             <button onClick={() => handleVoting(anecdote.id)}>vote</button>
+            {anecdote.votes === 0 && <button onClick={() => handleDelete(anecdote.id)}>delete</button>}
           </div>
         </div>
       ))}
