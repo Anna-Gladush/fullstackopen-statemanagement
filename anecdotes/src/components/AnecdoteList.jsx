@@ -8,13 +8,13 @@ const AnecdoteList = () => {
   const handleVoting = (id) => {
     vote(id)
     const obj = anecdotes.find(a => a.id === id)
-    setNotification(`You voted ${obj.content}`)
+    setNotification(`you voted '${obj.content}'`)
   }
 
   const handleDelete = (id) => {
     const obj = anecdotes.find(a => a.id === id)
     deleteAnecdote(id)
-    setNotification(`You deleted ${obj.content}`)
+    setNotification(`you deleted '${obj.content}'`)
   }
   return (
     <>

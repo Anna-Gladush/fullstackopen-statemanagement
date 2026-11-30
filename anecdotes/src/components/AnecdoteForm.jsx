@@ -7,7 +7,7 @@ const AnecdoteForm = () => {
   const addAnecdote = (e) => {
     e.preventDefault()
     add(e.target.anecdote.value)
-    setNotification(`Added new anecdote: ${e.target.anecdote.value}`)
+    setNotification(`you added new anecdote: ${e.target.anecdote.value}`)
     e.target.reset()
   }
 
