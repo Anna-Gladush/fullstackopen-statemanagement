@@ -33,13 +33,16 @@ const useAnecdoteStore = create((set, get) => ({
   },
 }))
 
+export default useAnecdoteStore
+
 export const useAnecdotes = () => {
   const anecdotes = useAnecdoteStore((state) => state.anecdotes)
   const filter = useAnecdoteStore((state) => state.filter)
-  if (filter !== '') return anecdotes.filter(a => a.content.toLowerCase().includes(filter.toLowerCase()))
-  return anecdotes
+  if (filter !== '') return anecdotes.filter(a => a.content.toLowerCase().includes(filter.toLowerCase())).toSorted((a, b) => b.votes - a.votes)
+  return anecdotes.toSorted((a, b) => b.votes - a.votes)
 }
 export const useAnecdotesActions = () => useAnecdoteStore(state => state.actions)
+export const useFilter = () => useAnecdoteStore((state) => state.filter)
 
 // NOTIFICATIONS
 const useNotificationStore = create((set) => ({
