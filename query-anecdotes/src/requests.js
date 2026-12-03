@@ -17,9 +17,9 @@ export const addAnecdote = async (newAnecdote) => {
     headers: { 'Content-Type': 'application/json'},
     body: JSON.stringify({content: newAnecdote})
   })
-
+  
   if (!res.ok) {
-    throw new Error('Failed to create anecdote')
+    throw new Error('too short anecdote, must have length 5 or more')
   }
 
   return await res.json()
